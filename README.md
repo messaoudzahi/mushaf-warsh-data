@@ -8,14 +8,14 @@ Data packs for the **مصحف ورش** app ([mushaf-warsh](https://github.com/me
   `https://raw.githubusercontent.com/messaoudzahi/mushaf-warsh-data/main/catalog.json`.
   It lists the editions (`id`, `name`, `version`, `size`, and an absolute `url`).
 - **The edition zips are GitHub Release assets**, one release per edition-version, tag `<id>-v<version>`
-  (e.g. [`asbahani-v3`](https://github.com/messaoudzahi/mushaf-warsh-data/releases/tag/asbahani-v3)).
+  (e.g. [`asbahani-v2`](https://github.com/messaoudzahi/mushaf-warsh-data/releases/tag/asbahani-v2)).
   Release assets allow up to 2 GB and stay out of git history, so cloning this repo stays fast and a
   higher-quality pack can grow past the old 100 MB raw-file limit. Each edition's `url` in `catalog.json`
   points straight at its release asset. (The app is native only, so these assets need no CORS headers.)
 
 | Edition | Latest pack | Contents |
 |---|---|---|
-| `asbahani` | [`asbahani-v3`](https://github.com/messaoudzahi/mushaf-warsh-data/releases/tag/asbahani-v3) | Warsh `an Nafi`, via al-Asbahani — 604 framed WebP pages |
+| `asbahani` | [`asbahani-v2`](https://github.com/messaoudzahi/mushaf-warsh-data/releases/tag/asbahani-v2) | Warsh `an Nafi`, via al-Asbahani — 604 framed WebP pages |
 | `e32` | [`e32-v1`](https://github.com/messaoudzahi/mushaf-warsh-data/releases/tag/e32-v1) | Warsh `an Nafi` (qasr al-badal, fath dhawat al-ya) — 604 pages |
 
 Each zip contains `surahs.json`, `pages.json`, `regions.json`, `sections.json` and `pages/001 … 604` (WebP, or JPEG for older packs).
