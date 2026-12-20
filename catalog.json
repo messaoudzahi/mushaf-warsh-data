@@ -6,14 +6,14 @@
       "tariq": "asbahani",
       "version": 3,
       "size": 101739664,
-      "url": "asbahani.zip"
+      "url": "https://github.com/messaoudzahi/mushaf-warsh-data/releases/download/asbahani-v3/asbahani.zip"
     },
     {
       "id": "e32",
       "name": "ورش عن نافع (قصر البدل وفتح ذوات الياء)",
       "version": 1,
       "size": 93177996,
-      "url": "e32.zip"
+      "url": "https://github.com/messaoudzahi/mushaf-warsh-data/releases/download/e32-v1/e32.zip"
     }
   ]
 }

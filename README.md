@@ -2,18 +2,41 @@
 
 Data packs for the **مصحف ورش** app ([mushaf-warsh](https://github.com/messaoudzahi/mushaf-warsh), private source repo). The app contains no mushaf pages: on first launch it reads `catalog.json` from this repository and downloads the edition the user picks.
 
-## Files
+## How it is served
 
-| File | What |
-|---|---|
-| `catalog.json` | list of editions the app offers (`id`, `name`, `version`, `size`, `url` relative to the catalog) |
-| `asbahani.zip` | Warsh `an Nafi`, via al-Asbahani (604 pages) |
-| `e32.zip` | Warsh `an Nafi` (qasr al-badal, fath dhawat al-ya) (604 pages) |
+- **`catalog.json`** lives on the `main` branch and is read by the app from
+  `https://raw.githubusercontent.com/messaoudzahi/mushaf-warsh-data/main/catalog.json`.
+  It lists the editions (`id`, `name`, `version`, `size`, and an absolute `url`).
+- **The edition zips are GitHub Release assets**, one release per edition-version, tag `<id>-v<version>`
+  (e.g. [`asbahani-v3`](https://github.com/messaoudzahi/mushaf-warsh-data/releases/tag/asbahani-v3)).
+  Release assets allow up to 2 GB and stay out of git history, so cloning this repo stays fast and a
+  higher-quality pack can grow past the old 100 MB raw-file limit. Each edition's `url` in `catalog.json`
+  points straight at its release asset. (The app is native only, so these assets need no CORS headers.)
 
-Each zip contains `surahs.json`, `pages.json`, `regions.json`, `sections.json` and `pages/001.jpg … 604.jpg`.
+| Edition | Latest pack | Contents |
+|---|---|---|
+| `asbahani` | [`asbahani-v3`](https://github.com/messaoudzahi/mushaf-warsh-data/releases/tag/asbahani-v3) | Warsh `an Nafi`, via al-Asbahani — 604 framed WebP pages |
+| `e32` | [`e32-v1`](https://github.com/messaoudzahi/mushaf-warsh-data/releases/tag/e32-v1) | Warsh `an Nafi` (qasr al-badal, fath dhawat al-ya) — 604 pages |
 
-The app reads `https://raw.githubusercontent.com/messaoudzahi/mushaf-warsh-data/main/catalog.json`; the zips must sit next to it on the `main` branch. Each zip must stay under 100 MB (GitHub's file limit). When an edition changes, bump its `version` in `catalog.json`.
+Each zip contains `surahs.json`, `pages.json`, `regions.json`, `sections.json` and `pages/001 … 604` (WebP, or JPEG for older packs).
+
+## Releasing a new pack
+
+The source repo builds the zip and catalog with `make_edition_packs.py`:
+
+```sh
+# build the zip and write catalog.json with release-download urls
+python3 make_edition_packs.py --only <id> --version <n> --merge \
+  --release-base https://github.com/messaoudzahi/mushaf-warsh-data/releases/download
+
+# publish the zip as a release asset
+gh release create <id>-v<n> --repo messaoudzahi/mushaf-warsh-data dist/<id>.zip
+
+# then commit the updated catalog.json here on main (zips are NOT committed)
+```
+
+Bumping an edition's `version` is what tells installed apps to re-download.
 
 ## Copyright
 
-The mushaf page images are the property of **[nquran.com](https://www.nquran.com)** and are made available here only so the app can download them. The ayah regions (`regions.json`), page sizes and juz/hizb positions were computed from those images; surah names and counts come from the QUL data ([qul.tarteel.ai](https://qul.tarteel.ai)). All rights belong to their respective owners. If you are a rights holder and want something removed or credited differently, please open an issue.
+The asbahani mushaf pages were rendered from a printed *مصحف رواية ورش عن نافع من طريق الأصبهاني*; the e32 pages are the property of **[nquran.com](https://www.nquran.com)**. Both are made available here only so the app can download them. The ayah regions (`regions.json`), page sizes and juz/hizb positions were computed from those images; surah names and counts come from the QUL data ([qul.tarteel.ai](https://qul.tarteel.ai)). All rights belong to their respective owners. If you are a rights holder and want something removed or credited differently, please open an issue.
