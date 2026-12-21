@@ -11,7 +11,13 @@ Data packs for the **مصحف ورش** app ([mushaf-warsh](https://github.com/me
   (e.g. [`asbahani-v2`](https://github.com/messaoudzahi/mushaf-warsh-data/releases/tag/asbahani-v2)).
   Release assets allow up to 2 GB and stay out of git history, so cloning this repo stays fast and a
   higher-quality pack can grow past the old 100 MB raw-file limit. Each edition's `url` in `catalog.json`
-  points straight at its release asset. (The app is native only, so these assets need no CORS headers.)
+  points straight at its release asset. (The app is native only, so these assets need no CORS headers —
+  which is also why they can't be downloaded from a browser; neither GitHub Releases nor archive.org
+  send CORS on the binary, so the web build loads but cannot fetch a pack.)
+- **Backup:** `asbahani.zip` is mirrored to the Internet Archive at
+  [archive.org/details/mushaf-warsh-asbahani](https://archive.org/details/mushaf-warsh-asbahani)
+  (`https://archive.org/download/mushaf-warsh-asbahani/asbahani.zip`). This is a backup only — the app
+  does not use it. e32 is not mirrored there (its pages are nquran.com's; the archive is public).
 
 | Edition | Latest pack | Contents |
 |---|---|---|
@@ -35,7 +41,10 @@ gh release create <id>-v<n> --repo messaoudzahi/mushaf-warsh-data dist/<id>.zip
 # then commit the updated catalog.json here on main (zips are NOT committed)
 ```
 
-Bumping an edition's `version` is what tells installed apps to re-download.
+Note: the app does **not** yet act on a version bump — `EditionManager` only offers editions that are
+not installed, and never compares an installed edition's `version` against the catalog. So a bump reaches
+only fresh installs (or a user who removes and re-downloads the edition). An "update available" check is a
+pending app feature.
 
 ## Copyright
 
