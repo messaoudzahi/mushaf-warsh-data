@@ -10,11 +10,13 @@
       "frame": false
     },
     {
-      "id": "e32",
-      "name": "ورش عن نافع (قصر البدل وفتح ذوات الياء)",
+      "id": "azraq",
+      "name": "مصحف ورش من طريق الأزرق",
+      "tariq": "azraq",
       "version": 1,
-      "size": 93177996,
-      "url": "https://github.com/messaoudzahi/mushaf-warsh-data/releases/download/e32-v1/e32.zip"
+      "size": 83264780,
+      "url": "https://github.com/messaoudzahi/mushaf-warsh-data/releases/download/azraq-v1/azraq.zip",
+      "frame": false
     }
   ]
 }
